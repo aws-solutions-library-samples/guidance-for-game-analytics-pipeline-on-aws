@@ -23,7 +23,7 @@ const { DynamoDB } = require('@aws-sdk/client-dynamodb');
 
 const _ = require('underscore');
 const moment = require('moment');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID: uuidv4 } = require('crypto');
 const crypto = require("crypto");
 
 const config = {
