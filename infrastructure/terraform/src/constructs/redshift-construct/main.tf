@@ -79,6 +79,7 @@ resource "aws_redshiftserverless_namespace" "redshift_namespace" {
 }
 
 resource "aws_redshiftserverless_snapshot" "redshift_snapshot" {
+  depends_on = [aws_redshiftserverless_workgroup.redshift_workgroup]
   namespace_name = aws_redshiftserverless_namespace.redshift_namespace.namespace_name
   snapshot_name  = "${lower(var.stack_name)}-workspace-snapshot"
   retention_period = 1
